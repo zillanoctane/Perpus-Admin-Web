@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masuk · Perpus Admin</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23caa14a' d='M5 3h10a4 4 0 0 1 4 4v14H8a3 3 0 0 0-3 3z'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth">
+    <section class="auth-hero">
+        <div class="auth-brand"><span class="brand-mark" data-ic="book-open" data-sz="20"></span> Perpus Admin</div>
+        <div>
+            <h2>Kelola perpustakaan<br>dengan satu panel.</h2>
+            <p class="lead">Pusat pengelolaan anggota, koleksi buku, kategori, serta sirkulasi
+                peminjaman dan pengembalian dalam satu tempat yang rapi.</p>
+            <ul class="auth-points">
+                <li><span class="tick" data-ic="users" data-sz="16"></span> Data master anggota &amp; pengguna</li>
+                <li><span class="tick" data-ic="book" data-sz="16"></span> Katalog buku per kategori</li>
+                <li><span class="tick" data-ic="repeat" data-sz="16"></span> Pencatatan peminjaman &amp; pengembalian</li>
+                <li><span class="tick" data-ic="chart" data-sz="16"></span> Laporan sirkulasi siap cetak</li>
+            </ul>
+        </div>
+        <div class="auth-foot">&copy; <span id="thn"></span> Perpustakaan. Seluruh hak cipta dilindungi.</div>
+    </section>
+
+    <section class="auth-form-wrap">
+        <div class="auth-card">
+            <span class="cap">Panel Administrator</span>
+            <h1>Masuk ke akun Anda</h1>
+            <p class="desc">Silakan masukkan kredensial untuk melanjutkan.</p>
+
+            <form id="loginForm" autocomplete="off" novalidate>
+                <div class="field">
+                    <label for="username">Username</label>
+                    <div class="input-group"><span data-ic="user" data-sz="17"></span>
+                        <input type="text" id="username" name="username" placeholder="admin" autofocus>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="password">Kata Sandi</label>
+                    <div class="input-group"><span data-ic="lock" data-sz="17"></span>
+                        <input type="password" id="password" name="password" placeholder="••••••••">
+                    </div>
+                </div>
+                <div id="err" class="auth-note" style="display:none;background:#fcebea;border-color:#f3c9c6;color:#b1322d"></div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:16px"><span data-ic="logout" data-sz="16"></span> Masuk</button>
+            </form>
+
+            <div class="auth-note"><strong>Akun demo:</strong> admin / admin123 &nbsp;•&nbsp; petugas / petugas123</div>
+        </div>
+    </section>
+</div>
+
+<script src="js/icons.js"></script>
+<script src="js/store.js"></script>
+<script>
+(function () {
+    if (Auth.user()) { location.replace('index.html'); return; }
+    document.getElementById('thn').textContent = new Date().getFullYear();
+    document.querySelectorAll('[data-ic]').forEach(function (el) { el.innerHTML = icon(el.dataset.ic, +el.dataset.sz || 18); });
+
+    var form = document.getElementById('loginForm');
+    var err = document.getElementById('err');
+    function show(m) { err.textContent = m; err.style.display = 'block'; }
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var u = form.username.value.trim(), p = form.password.value;
+        if (!u || !p) { show('Username dan kata sandi wajib diisi.'); return; }
+        if (Auth.login(u, p)) { location.replace('index.html'); }
+        else { show('Username atau kata sandi salah.'); }
+    });
+})();
+</script>
+</body>
+</html>
